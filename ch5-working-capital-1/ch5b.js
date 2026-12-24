@@ -53,18 +53,6 @@
       { t: 'เงินกู้ระยะยาว', b: 'l', why: 'ครบกำหนดเกิน 1 ปี' }, { t: 'หุ้นกู้', b: 'l', why: 'ตราสารหนี้ระยะยาว' }, { t: 'ส่วนของเจ้าของ', b: 'l', why: 'ไม่มีกำหนดคืน' }
     ]
   });
-  /* strategy lab */
-  var TA = [740, 820, 900, 860, 780, 700];
-  function stratCost(lt, l, s) { var st = TA.map(function (v) { return Math.max(0, v - lt); }), avg = st.reduce(function (a, b) { return a + b; }, 0) / TA.length; return lt * l / 100 + avg * s / 100; }
-  G.range(['sg-l', 'sg-s'], function (l, s) {
-    $('sg-lo').textContent = l.toFixed(1) + '%'; $('sg-so').textContent = s.toFixed(1) + '%';
-    var c = stratCost(900, l, s), m = stratCost(700, l, s), a = stratCost(550, l, s);
-    $('sg-c').textContent = nd(c, 1); $('sg-m').textContent = nd(m, 1); $('sg-a').textContent = nd(a, 1);
-    var mn = Math.min(c, m, a), nm = mn === c ? 'อนุรักษ์นิยม' : mn === m ? 'จับคู่' : 'เชิงรุก';
-    $('sg-b').textContent = nm;
-    var v = $('sg-vd'); v.className = 'verdict ok';
-    v.textContent = s > l ? 'ต้นทุนระยะสั้นสูงกว่าระยะยาว กลยุทธ์ใช้หนี้ระยะสั้นมากกลับแพงกว่า และยังเสี่ยงกว่า' : 'ต้นทุนต่ำสุดคือ' + nm + ' (' + nd(mn, 1) + ') แต่ต้องชั่งน้ำหนักความเสี่ยงต่ออัตราดอกเบี้ยและการรีไฟแนนซ์ด้วย';
-  });
   G.match($('g-strat'), { pairs: [
     ['ระยะยาวหนุนถึงจุดสูงสุดของ สินทรัพย์หมุนเวียนผันแปร (FCA) แทบไม่ใช้หนี้ระยะสั้น', 'อนุรักษ์นิยม'],
     ['ระยะสั้นหนุน สินทรัพย์หมุนเวียนผันแปร (FCA) และบางส่วนของ สินทรัพย์หมุนเวียนถาวร (PCA)', 'เชิงรุก'],
